@@ -28,7 +28,11 @@ function App() {
 
   function resetClick(){
     console.log("RESET");
-    
+    setTurn(PLAYERX);
+    setValues([["-", "-", "-"],
+    ["-", "-", "-"],
+    ["-", "-", "-"]]);
+    setMoves(0);
   }
 
   return (
