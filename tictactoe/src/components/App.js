@@ -16,6 +16,9 @@ function App() {
 
   function appClick(rowNumber, columnNumber){
     console.log("CLICK en " + rowNumber + columnNumber);
+    let valuesCopy = JSON.parse(JSON.stringify(values));
+    let newMovement = turn === PLAYERX ? "X" : "0";
+    valuesCopy[rowNumber][columnNumber] = newMovement;
     
   }
 
