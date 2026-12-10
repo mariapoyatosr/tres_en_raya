@@ -4,10 +4,10 @@ import Board from './Board'
 import {useState} from 'react';
 
 const PLAYERX = "Player 1 - Xs";
-const PLAYERO = "Player 2 - Os";
+const PLAYER0 = "Player 2 - 0s";
 
 function App() {
-  const [turn, setTurn] = useState(PLAYERX);
+  const [turn, setTurn] = useState(PLAYER0);
   const [values, setValues] = useState([
     ["-", "-", "-"],
     ["-", "-", "-"],
@@ -15,8 +15,8 @@ function App() {
   ]);
 
   function appClick(rowNumber, columnNumber){
-    console.log("CLICK en + rowNumber + columnNumber");
-
+    console.log("CLICK en " + rowNumber + columnNumber);
+    
   }
 
   return (
