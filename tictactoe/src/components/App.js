@@ -1,6 +1,7 @@
 import './App.css';
-import Header from './Header'
-import Board from './Board'
+import Header from './Header';
+import Board from './Board';
+import Reset from './Reset';
 import {useState} from 'react';
 
 const PLAYERX = "Player 1 - Xs";
@@ -25,12 +26,18 @@ function App() {
     setMoves(moves => moves + 1);
   }
 
+  function resetClick(){
+    console.log("RESET");
+    
+  }
+
   return (
     <div className="App">
       <h2>TicTacToe</h2>
       <Header turn ={turn}/>
       <Board values ={values} appClick = {appClick}/>
       <h3>Número de movimientos: {moves}</h3>
+      <Reset resetClick = {resetClick}/>
     </div>
   );
 }
