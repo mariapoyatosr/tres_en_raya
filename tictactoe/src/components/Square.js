@@ -11,5 +11,5 @@ export default function Square(props){
         props.boardClick(props.rowIndex, props.columnIndex)
         }
     }
-    return <button style={squareStyle} onClick={squareClick}>{props.value}</button>
+    return <button style={squareStyle} onClick={squareClick} className = {props.value ==="-" ? "clickable":"no_clickable"}>{props.value}</button>
 }
