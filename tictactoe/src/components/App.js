@@ -15,6 +15,7 @@ function App() {
     ["-", "-", "-"]
   ]);
   const [moves, setMoves] = useState(0);
+  const [loading, setLoading] = useState(true);
 
   useEffect(()=>{
     async function fetchData(){
@@ -24,7 +25,7 @@ function App() {
       setTurn(myjson.turn);
       setValues(myjson.values);
       setMoves(myjson.moves);
-
+      setLoading(false);
     }
     fetchData();
   }, [])
@@ -51,10 +52,11 @@ function App() {
   return (
     <div className="App">
       <h2>TicTacToe</h2>
+      {loading ? <h1>Loading...</h1>: <div>
       <Header turn ={turn}/>
       <Board values ={values} appClick = {appClick}/>
       <h3>Número de movimientos: {moves}</h3>
-      <Reset resetClick = {resetClick}/>
+      <Reset resetClick = {resetClick}/></div>}
     </div>
   );
 }
