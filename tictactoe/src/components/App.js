@@ -2,7 +2,7 @@ import './App.css';
 import Header from './Header';
 import Board from './Board';
 import Reset from './Reset';
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 
 const PLAYERX = "Player 1 - Xs";
 const PLAYER0 = "Player 2 - 0s";
@@ -15,6 +15,19 @@ function App() {
     ["-", "-", "-"]
   ]);
   const [moves, setMoves] = useState(0);
+
+  useEffect(()=>{
+    async function fetchData(){
+      const res = await fetch("https://api.npoint.io/c734e05e43c5b87dd971")
+      const myjson = await res.json();
+      console.log(myjson);
+      setTurn(myjson.turn);
+      setValues(myjson.values);
+      setMoves(myjson.moves);
+
+    }
+    fetchData();
+  }, [])
 
   function appClick(rowNumber, columnNumber){
     console.log("CLICK en " + rowNumber + columnNumber);
