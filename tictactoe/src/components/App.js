@@ -1,8 +1,11 @@
 import './App.css';
+import 'bootstrap/dist/css/bootstrap.min.css';
 import Header from './Header';
 import Board from './Board';
 import Reset from './Reset';
 import {useState, useEffect} from 'react';
+
+
 
 const PLAYERX = "Player 1 - Xs";
 const PLAYER0 = "Player 2 - 0s";
