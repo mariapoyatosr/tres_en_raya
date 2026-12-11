@@ -1,5 +1,7 @@
+import Button from "react-bootstrap/Button";
+
 export default function Reset(props){
-    return <button onClick={props.resetClick}>
+    return <Button variant= "success" onClick={props.resetClick}>
         Reset
-    </button>
+    </Button>
 }
